@@ -1,176 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#881337">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>PTS Smart School | โรงเรียนบ้านปงตา</title>
-<!-- ส่วนที่ 1 : Manifest และไอคอนแอป -->
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="../icon-192.png">
-<link rel="apple-touch-icon" href="../icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ส่วนที่ 2 : ตั้งค่าพื้นฐาน */
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;width:100%}
-body{font-family:'Sarabun',sans-serif;color:#fff;background:linear-gradient(135deg,#881337 0%,#9f1239 50%,#be123c 100%);-webkit-tap-highlight-color:transparent}
-a{text-decoration:none;color:inherit}
-/* ส่วนที่ 3 : จัดวางหน้าแรก */
-.app{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 20px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.container{width:100%;max-width:400px;text-align:center}
-/* ส่วนที่ 4 : โลโก้และชื่อโรงเรียน */
-.header{margin-bottom:28px}
-.logo{width:96px;height:96px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 8px 25px #0002;margin-bottom:12px}
-.school-name{font-size:26px;font-weight:700;margin:0 0 5px;line-height:1.5}
-.app-name{font-size:14px;font-weight:600;letter-spacing:1.5px;color:#fecdd3;margin:0}
-/* ส่วนที่ 5 : ปุ่มเมนูหลัก */
-.menu{display:flex;flex-direction:column;gap:16px}
-.menu-card{display:flex;align-items:center;gap:16px;width:100%;min-height:108px;padding:20px;border-radius:18px;text-align:left;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 24px #00000012;touch-action:manipulation}
-.menu-card:active{transform:scale(.97)}
-.menu-card:focus-visible{outline:3px solid #fda4af;outline-offset:4px}
-.attendance{background:#fff;color:#881337}
-.portal{background:#be123c;color:#fff;border:1px solid #fb7185}
-.menu-icon{width:42px;height:42px;flex-shrink:0}
-.attendance .menu-icon{color:#be123c}
-.menu-text{flex:1;min-width:0}
-.menu-title{font-size:20px;font-weight:700;line-height:1.5;margin:0}
-.menu-desc{font-size:13px;line-height:1.5;margin:4px 0 0}
-.attendance .menu-desc{color:#64748b}
-.portal .menu-desc{color:#fecdd3}
-.arrow{width:18px;height:18px;flex-shrink:0}
-/* ส่วนที่ 6 : ข้อความด้านล่างและสถานะการลงเวลา */
-.footer{margin-top:28px;color:#fecdd3;font-size:13px;line-height:1.8}
-.full-system{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#fff;margin-bottom:8px;padding:4px}
-.status{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fff;color:#881337;text-align:center;font-size:14px;line-height:1.6;white-space:pre-line}
-.status[hidden]{display:none}
-.status.success{color:#166534}
-.status.error{color:#991b1b}
-.menu-card[aria-busy="true"]{opacity:.8;cursor:wait}
-/* ส่วนที่ 7 : รองรับหน้าจอขนาดเล็ก */
-@media(max-width:360px){
-.school-name{font-size:23px}
-.menu-card{padding:16px;gap:12px}
-.menu-title{font-size:18px}
-.menu-desc{font-size:12px}
-.menu-icon{width:36px;height:36px}
-}
-@media(max-height:600px){
-.logo{width:76px;height:76px}
-.header{margin-bottom:18px}
-.menu-card{min-height:90px}
-.footer{margin-top:18px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PTS Portal | โรงเรียนบ้านปงตา</title>
+
+  <link rel="manifest" href="/PTS/v2/manifest.json">
+  <meta name="theme-color" content="#881337">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PTS Portal">
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/7h8xXjkh/logo-baitan.png">
+
+  <!-- เร่งความเร็วการเชื่อมต่อกับเซิร์ฟเวอร์ Google ล่วงหน้า -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background-color: #881337;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* หน้าจอ Splash Screen แสดงทันทีที่กดเปิดแอป */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #881337 0%, #be123c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      z-index: 9999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .splash-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin-bottom: 16px;
+    }
+    .splash-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .splash-sub {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-top: 24px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .portal-frame {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      background: #fff1f2;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
 </head>
 <body>
-<!-- ส่วนที่ 8 : หน้าแรก PTS Smart School -->
-<main class="app">
-<div class="container">
-<header class="header">
-<img class="logo" src="https://img2.pic.in.th/---77d6d2d89c4e1695.png" alt="โลโก้โรงเรียนบ้านปงตา">
-<h1 class="school-name">โรงเรียนบ้านปงตา</h1>
-<p class="app-name">PTS SMART SCHOOL</p>
-</header>
-<nav class="menu" aria-label="เมนูหลัก">
-<!-- ส่วนที่ 9 : ลงเวลาด่วนจากหน้าแรก -->
-<a id="attendanceBtn" class="menu-card attendance" href="./attendance/">
-<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M2 12a10 10 0 0 1 18-6"/>
-<path d="M2 16h.01"/>
-<path d="M21.8 16c.2-2 .2-3 .2-4"/>
-<path d="M5 19.5C6 16 6 14 6 12a6 6 0 0 1 12 0c0 4-1 7-2 10"/>
-<path d="M9 22c1-3 1-7 1-10a2 2 0 0 1 4 0c0 2-.2 5-1 7"/>
-</svg>
-<div class="menu-text">
-<h2 class="menu-title">ลงเวลาปฏิบัติงาน</h2>
-<p class="menu-desc">ยืนยันตัวตนด้วย Biometric</p>
-</div>
-<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="m9 18 6-6-6-6"/>
-</svg>
-</a>
-<!-- ส่วนที่ 10 : เปิดระบบ PTS Portal เดิม -->
-<a class="menu-card portal" href="./portal/">
-<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="3" y="3" width="7" height="7" rx="1"/>
-<rect x="14" y="3" width="7" height="7" rx="1"/>
-<rect x="3" y="14" width="7" height="7" rx="1"/>
-<rect x="14" y="14" width="7" height="7" rx="1"/>
-</svg>
-<div class="menu-text">
-<h2 class="menu-title">เข้าสู่ PTS Portal</h2>
-<p class="menu-desc">ระบบสารสนเทศบุคลากร</p>
-</div>
-<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="m9 18 6-6-6-6"/>
-</svg>
-</a>
-</nav>
-<!-- ส่วนที่ 11 : แสดงผลการลงเวลาและลิงก์ระบบเดิม -->
-<div id="quickStatus" class="status" role="status" aria-live="polite" hidden></div>
-<footer class="footer">
-<a class="full-system" href="./attendance/">ลงทะเบียน</a><br>
-เรียนดี ทักษะเด่น เน้นคุณธรรม
-</footer>
-</div>
-</main>
-<!-- ส่วนที่ 12 : เชื่อม Biometric ส่วนกลาง -->
-<script src="./attendance/biometric.js?v=3"></script>
-<script>
-(function(){
-  'use strict';
-  const btn=document.getElementById('attendanceBtn');
-  const status=document.getElementById('quickStatus');
-  let busy=false;
-  // แสดงสถานะการลงเวลา
-  function show(message,type){
-    status.hidden=false;
-    status.className='status'+(type?' '+type:'');
-    status.textContent=message;
-  }
-  // ตรวจสอบการโหลด Biometric
-  if(!window.PTSBiometric)return;
-  const bio=window.PTSBiometric;
-  // เตรียมข้อมูลยืนยันตัวตนล่วงหน้า
-  bio.prime();
-  document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden)bio.prime();
-  });
-  setInterval(()=>{
-    if(!document.hidden)bio.prime();
-  },60000);
-  // เชื่อมปุ่มลงเวลาด่วน
-  btn.addEventListener('click',async function(event){
-    const ready=bio.checkReadiness();
-    if(!ready.supported||!ready.registered)return;
-    event.preventDefault();
-    if(busy)return;
-    busy=true;
-    btn.setAttribute('aria-busy','true');
-    try{
-      const result=await bio.quickAttendance(msg=>show(msg,''));
-      // แสดงข้อความบันทึกสำเร็จโดยไม่แสดงเวลา
-      show('✓ '+result.message,'success');
-    }catch(err){
-      if(err.code==='REENROLL'){
-        show('กรุณาเปิดระบบเดิมจากลิงก์ด้านล่างเพื่อลงทะเบียนอุปกรณ์ใหม่หนึ่งครั้ง','error');
-      }else if(err.name==='NotAllowedError'){
-        show('ยกเลิกหรือไม่สามารถยืนยันตัวตนได้ กรุณากดปุ่มลงเวลาใหม่','error');
-      }else{
-        show(err.message||'บันทึกไม่สำเร็จ กรุณาตรวจสอบข้อมูลก่อนลองใหม่','error');
-      }
-    }finally{
-      busy=false;
-      btn.removeAttribute('aria-busy');
+
+  <div id="splash-screen">
+    <img class="splash-logo" src="https://i.postimg.cc/7h8xXjkh/logo-baitan.png" alt="โลโก้โรงเรียนบ้านปงตา">
+    <div class="splash-title">PTS Smart School</div>
+    <div class="splash-sub">โรงเรียนบ้านปงตา</div>
+    <div class="spinner"></div>
+  </div>
+
+  <iframe
+    id="pts-frame"
+    class="portal-frame"
+    src="https://script.google.com/a/macros/banpongta.ac.th/s/AKfycbxGstYga4zdCr_loA3CcBZ0gsOylLJ4VLyvfBkotde2Bk04lOMAEq6SJL3JEiQdNqeE/exec"
+    title="PTS Portal โรงเรียนบ้านปงตา"
+    allow="clipboard-read; clipboard-write; geolocation; camera; microphone">
+  </iframe>
+
+  <script>
+    const frame = document.getElementById('pts-frame');
+    const splash = document.getElementById('splash-screen');
+
+    function hideSplash() {
+      splash.classList.add('hidden');
     }
-  });
-})();
-</script>
-<!-- ผู้พัฒนาระบบ: นายหุสนัน เจ๊ะเตะ ครูโรงเรียนบ้านปงตา -->
+
+    frame.addEventListener('load', () => {
+      hideSplash();
+      const savedToken = localStorage.getItem('pts_master_token');
+      if (savedToken && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'RESTORE_PTS_TOKEN', token: savedToken }, '*');
+      }
+    });
+    setTimeout(hideSplash, 4500);
+
+    window.addEventListener('message', (event) => {
+      if (!event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'SAVE_PTS_TOKEN' && event.data.token) {
+        localStorage.setItem('pts_master_token', event.data.token);
+      } else if (event.data.type === 'CLEAR_PTS_TOKEN') {
+        localStorage.removeItem('pts_master_token');
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/PTS/v2/sw.js', { scope: '/PTS/v2/' })
+          .catch(err => console.log('SW error:', err));
+      });
+    }
+  </script>
 </body>
 </html>
