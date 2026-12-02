@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -540,9 +539,6 @@ async function handleWebAuthnAction(){
   }
   if(customDate>today){
     return showToast('ไม่อนุญาตให้เลือกวันอนาคต',true);
-  }
-  if(entryType==='มาปฏิบัติงาน'&&customDate!==today){
-    return showToast('กรุณาลงเวลามาปฏิบัติงานในวันที่ปัจจุบัน',true);
   }
   if(entryType==='ลา'&&!$('leaveType').value){
     return showToast('กรุณาเลือกประเภทการลา',true);
